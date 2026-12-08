@@ -1,0 +1,58 @@
+/* ============================================
+   django_modules/filters — filters.css
+   Локальные стили панели фильтров: активные бейджи, offcanvas,
+   спиннер ленивой загрузки. Глобальные анимации HTMX не дублируются.
+   Зависимости: Bootstrap 5, HTMX 1.9+.
+   ============================================ */
+
+#active-filters {
+    min-height: 2.25rem;
+}
+
+#active-filters > div {
+    max-width: 100%;
+    overflow: visible;
+}
+
+/* Группа фильтра в левой колонке */
+[data-group-name] {
+    scroll-margin-top: 0.75rem;
+}
+
+/* Кликабельные бейджи активных фильтров */
+#active-filters button[data-filter-group] {
+    cursor: pointer;
+    white-space: normal;
+    text-align: left;
+}
+
+#filters-offcanvas {
+    border-radius: 0;
+}
+
+/* Спиннер ленивой загрузки содержимого offcanvas.
+   htmx добавляет .htmx-request на #filters-offcanvas-body. */
+#filters-offcanvas-loader {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.htmx-request #filters-offcanvas-loader {
+    opacity: 1;
+}
+
+/* Tom Select, если он подключён: гасим синий акцент под тему проекта. */
+.ts-wrapper.multi .ts-control > div.active {
+    color: var(--dm-ink-inverse, var(--bs-light, #fff));
+    background: var(--dm-ink-strong, var(--bs-dark, #212529));
+}
+
+.focus .ts-control {
+    border-color: var(--dm-ink-strong, var(--bs-dark, #212529));
+    box-shadow: var(--dm-shadow-focus, 0 0 0 0.2rem rgba(33, 37, 41, 0.15));
+}
+
+.plugin-dropdown_input.focus .ts-dropdown .dropdown-input {
+    border-color: var(--dm-ink-strong, var(--bs-dark, #212529));
+    box-shadow: var(--dm-shadow-focus, 0 0 0 0.2rem rgba(33, 37, 41, 0.15));
+}

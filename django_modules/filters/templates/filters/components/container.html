@@ -1,0 +1,40 @@
+{% comment %}
+django_modules/filters/templates/filters/components/container.html
+   Контейнер фильтров с формой, группами и кнопками применения.
+   Параметры: filters, page_url, results_target, oob, hints
+   Слоты: —
+{% endcomment %}
+{% load filter_tags %}
+
+<div id="filters-content" {% if oob %}hx-swap-oob="true"{% endif %}>
+  <form id="filters-form"
+        hx-get="{{ page_url }}"
+        hx-trigger="submit"
+        hx-target="{{ results_target }}"
+        {% if filters_indicator|default:'#list-loader' %}hx-indicator="{{ filters_indicator|default:'#list-loader' }}"{% endif %}
+        hx-include="{{ filters_include|default:'input[name=q], #filters-form, #sort-field' }}"
+        hx-push-url="true"
+        hx-headers='{"HX-Target": "{{ results_target|cut:"#" }}"}'
+  >
+    {% if request.GET.sort %}<input type="hidden" name="sort" value="{{ request.GET.sort }}">{% endif %}
+    {% if request.GET.per_page %}<input type="hidden" name="per_page" value="{{ request.GET.per_page }}">{% endif %}
+
+    {% for filter in filters %}
+      {% include "filters/components/group.html" with filter=filter hint=hints|get_item:filter.name %}
+    {% empty %}
+      {% include "filters/blocks/empty.html" %}
+    {% endfor %}
+
+    {% if filters %}
+      <div class="d-flex gap-2 mt-4 pt-2 border-top">
+        <button type="submit" class="btn btn-dark flex-grow-1 py-2 rounded-3">
+          <i class="bi bi-check2-circle me-2"></i>Применить
+        </button>
+        <button type="button" class="btn btn-light border flex-grow-1 py-2 rounded-3"
+                data-filters-reset>
+          <i class="bi bi-trash3 me-2"></i>Сбросить
+        </button>
+      </div>
+    {% endif %}
+  </form>
+</div>

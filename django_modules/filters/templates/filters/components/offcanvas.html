@@ -1,0 +1,21 @@
+{% comment %}
+django_modules/filters/templates/filters/components/offcanvas.html
+   Оффканвас фильтров с ленивой загрузкой содержимого по HTMX.
+   Параметры: title="Фильтры"
+   Слоты: —
+{% endcomment %}
+<div class="offcanvas offcanvas-end" tabindex="-1" id="filters-offcanvas">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">{{ title|default:"Фильтры" }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
+    </div>
+
+    <div id="filters-offcanvas-body"
+         class="offcanvas-body"
+         hx-get="{{ request.get_full_path }}{% if '?' in request.get_full_path %}&{% else %}?{% endif %}render=filters"
+         hx-trigger="load"
+         hx-indicator="#filters-offcanvas-loader"
+         hx-swap="innerHTML">
+        {% include "filters/blocks/loader.html" with loader_id="filters-offcanvas-loader" %}
+    </div>
+</div>

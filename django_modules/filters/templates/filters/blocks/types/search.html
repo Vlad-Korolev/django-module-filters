@@ -1,0 +1,20 @@
+{% comment %}
+django_modules/filters/templates/filters/blocks/types/search.html
+   Строка поиска в тулбаре списка.
+   Параметры: filter, selected, page_url, results_target
+   Слоты: —
+{% endcomment %}
+
+<input type="search"
+       name="{{ filter.url_key }}"
+       value="{{ selected|first|default:'' }}"
+       class="form-control"
+       placeholder="{{ filter.placeholder }}"
+       data-group="{{ filter.name }}"
+       hx-get="{{ page_url }}"
+       hx-trigger="keyup changed delay:300ms, search"
+       hx-target="{{ results_target }}"
+       {% if filters_indicator|default:'#list-loader' %}hx-indicator="{{ filters_indicator|default:'#list-loader' }}"{% endif %}
+       hx-include="{{ filters_include|default:'input[name=q], #filters-form, #sort-field' }}"
+       hx-push-url="true"
+       hx-headers='{"HX-Target": "{{ results_target|cut:"#" }}"}'>

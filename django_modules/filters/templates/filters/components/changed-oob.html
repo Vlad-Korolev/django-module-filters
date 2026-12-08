@@ -1,0 +1,13 @@
+{% comment %}
+django_modules/filters/templates/filters/components/changed-oob.html
+   OOB-обновление групп фильтров и бейджей после смены запроса.
+   Параметры: groups, hints, active_badges
+   Слоты: —
+{% endcomment %}
+{% load filter_tags %}
+
+<div></div>
+{% for filter in groups %}
+  {% include "filters/components/group.html" with filter=filter hint=hints|get_item:filter.name oob=True %}
+{% endfor %}
+{% include "filters/components/active.html" with active_badges=active_badges oob=True %}

@@ -1,0 +1,39 @@
+{% comment %}
+django_modules/filters/templates/filters/blocks/types/select.html
+   Фильтр-селект с вариантами выбора.
+   Параметры: filter, selected, page_url, results_target
+   Слоты: —
+{% endcomment %}
+{% load filter_tags %}
+
+<select name="{{ filter.url_key }}"
+        id="id_{{ filter.url_key }}"
+        class="form-select form-select-sm"
+        data-group="{{ filter.name }}"
+        {% if filter.multiple %}multiple{% endif %}
+        data-select="true"
+        data-select-mode="{% if filter.select_url %}remote{% else %}local{% endif %}"
+        {% if filter.select_url %}data-select-url="{{ filter.select_url }}"{% endif %}
+        data-select-placeholder="{{ filter.empty_label|default:'— выберите —' }}"
+        data-select-page-size="20"
+        {% if filter.depends_on %}
+          data-select-parent="#id_f_{{ filter.depends_on.0 }}"
+          data-select-parent-param="{{ filter.depends_on.0 }}"
+        {% endif %}>
+  {% if filter.empty_label or filter.select_url %}
+    <option value="" {% if not selected|get_item:filter.name %}selected{% endif %}>
+      {{ filter.empty_label|default:"— выберите —" }}
+    </option>
+  {% endif %}
+  {% for choice in filter.choices %}
+    {% if not filter.select_url or choice.selected %}
+      <option value="{{ choice.value }}" {% if choice.selected %}selected{% endif %}>
+        {{ choice.label }}
+      </option>
+    {% endif %}
+  {% empty %}
+    {% if not filter.select_url %}
+      <option value="" disabled>Нет вариантов</option>
+    {% endif %}
+  {% endfor %}
+</select>

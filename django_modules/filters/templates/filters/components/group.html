@@ -1,0 +1,70 @@
+{% comment %}
+django_modules/filters/templates/filters/components/group.html
+   Группа фильтров одного типа с подсказкой и OOB-режимом.
+   Параметры: filter, hint, oob
+   Слоты: —
+{% endcomment %}
+{% load filter_tags %}
+
+<div id="{% filter_group_id filter %}"
+     class="mb-3"
+     {% if oob %}hx-swap-oob="true"{% endif %}
+     data-group-name="{{ filter.label }}"
+     {% if filter.depends_on %}data-depends-on="{{ filter.depends_on|join:',' }}"{% endif %}>
+
+  <div class="d-flex justify-content-between align-items-center mb-2 border-bottom">
+    <h6 class="fw-semibold mb-0">{{ filter.label }}</h6>
+    {% if filter.multiple %}
+      <div class="d-flex gap-2" data-group-actions="{{ filter.name }}">
+        <button type="button"
+                class="btn btn-sm p-0 text-decoration-none select-all"
+                data-group="{{ filter.name }}"
+                title="Выбрать всё">
+          <i class="bi bi-check-all fs-6"></i>
+        </button>
+        <span class="text-muted">/</span>
+        <button type="button"
+                class="btn btn-sm p-0 text-decoration-none reset-group"
+                data-group="{{ filter.name }}"
+                title="Сбросить">
+          <i class="bi bi-arrow-counterclockwise fs-6"></i>
+        </button>
+      </div>
+    {% endif %}
+  </div>
+
+  {% if hint and not filter.select_url %}
+    <div class="text-muted small mb-2">
+      <i class="bi bi-info-circle me-1"></i>{{ hint }}
+    </div>
+  {% endif %}
+
+  {% if filter.searchable and not filter.select_url and filter.type != "select" and filter.choices|length > 5 %}
+    <div class="search-black mb-2">
+      <div class="input-group input-group-sm">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input type="search"
+               class="form-control"
+               data-search-inblock-input
+               data-filter-group="{{ filter.name }}"
+               placeholder="Поиск по {{ filter.label|lower }}...">
+      </div>
+    </div>
+  {% endif %}
+
+  {% if filter.has_dependents and not filter.select_url %}
+    <div hx-get="{{ page_url }}?render=filters&changed={{ filter.name }}"
+         hx-trigger="change"
+         hx-include="#filters-form"
+         hx-target="this"
+         hx-swap="none"
+         hx-indicator="#{% filter_group_id filter %}-loader">
+      {% render_filter filter selected %}
+    </div>
+    <div id="{% filter_group_id filter %}-loader" class="htmx-indicator text-center py-2">
+      <div class="spinner-border spinner-border-sm text-secondary" role="status"></div>
+    </div>
+  {% else %}
+    {% render_filter filter selected %}
+  {% endif %}
+</div>

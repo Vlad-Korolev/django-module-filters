@@ -1,0 +1,24 @@
+{% comment %}
+django_modules/filters/templates/filters/blocks/types/radio.html
+   Фильтр-переключатель с вариантами выбора.
+   Параметры: filter, selected, page_url, results_target
+   Слоты: —
+{% endcomment %}
+{% load filter_tags %}
+
+{% for choice in filter.choices %}
+  <div class="form-check filter-item" data-search="{{ choice.label|lower }}">
+    <input class="form-check-input"
+           type="radio"
+           name="{{ filter.url_key }}"
+           value="{{ choice.value }}"
+           id="filter-{{ filter.name }}-{{ choice.value }}"
+           data-group="{{ filter.name }}"
+           {% if choice.selected %}checked{% endif %}>
+    <label class="form-check-label text-truncate d-block" for="filter-{{ filter.name }}-{{ choice.value }}">
+      {{ choice.label }}
+    </label>
+  </div>
+{% empty %}
+  <span class="text-muted small">Нет вариантов</span>
+{% endfor %}
