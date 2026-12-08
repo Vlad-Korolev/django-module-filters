@@ -62,6 +62,7 @@ from apps.modules.filters import ...
 по любому пути: важно, чтобы импорт и запись в `INSTALLED_APPS` совпадали.
 
 Remote-select опционально использует скопированный `selects/`.
+
 ## Быстрый старт
 
 ```python
