@@ -1,6 +1,6 @@
 # django_modules/filters/__init__.py
 """Публичный API расширения фильтров."""
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 
 from .config import Filter, FilterChoice, FiltersConfig

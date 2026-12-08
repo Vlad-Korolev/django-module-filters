@@ -40,16 +40,13 @@ django_modules/filters/
 
 ## Установка
 
-```bash
-# только этот модуль, без остальных
-pip install -e "D:\Vlad\Projects\Python\django-modules\filters"
-```
-
-Или из git:
+Установка из публичного git-репозитория (тег `v1.0.1`):
 
 ```bash
-pip install "django-module-filters @ git+https://github.com/Vlad-Korolev/django-module-filters.git@v1.0.0"
+pip install "django-module-filters @ git+https://github.com/Vlad-Korolev/django-module-filters.git@v1.0.1"
 ```
+
+Пакет самодостаточен: локальная папка и остальные модули не нужны.
 
 ```python
 INSTALLED_APPS += ["django_modules.filters"]
@@ -70,7 +67,7 @@ INSTALLED_APPS += ["django_modules.filters"]
 
 Требуются Bootstrap 5.3, HTMX 1.9+ и CSS-класс `.htmx-indicator`
 (стандартные стили HTMX или свои). Для Tom Select дополнительно см.
-[`selects`](../selects/README.md).
+[`selects`](https://github.com/Vlad-Korolev/django-module-selects).
 
 ## Быстрый старт
 
