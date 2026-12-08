@@ -1,4 +1,4 @@
-# django_module/filters/mixins.py
+﻿# filters/mixins.py
 """FilterMixin — диспетчер фильтров и точка применения."""
 
 from django.http import HttpResponse, HttpResponseBadRequest
@@ -106,3 +106,4 @@ class FilterMixin:
         return TemplateResponse(
             request, "filters/components/container.html", self.get_filters_context(resolved)
         )
+

@@ -1,4 +1,4 @@
-# django_module/filters/apply.py
+﻿# filters/apply.py
 """Применение фильтров к QuerySet."""
 
 from typing import Any
@@ -30,3 +30,4 @@ def apply_filters(qs: Any, resolved) -> Any:
         values = resolved.selected.get(f.name, [])
         qs = apply_filter(qs, f, values, resolved.request)
     return qs
+

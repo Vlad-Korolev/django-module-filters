@@ -1,7 +1,6 @@
 # filters — фильтры страниц поиска и списков
 
-
-> Самостоятельный пакет и отдельный git-репозиторий. Remote-select опционально использует модуль `selects`.
+> Готовое к копированию Django-приложение: папка `filters/` копируется в `apps/modules/filters/`. Remote-select опционально использует `selects/`.
 
 Унифицированная механика фильтров: фильтр объявляется одной строкой в
 `FiltersConfig`, а offcanvas, группы, каскад, активные бейджи и URL-параметры
@@ -17,14 +16,14 @@
 - Каскад через `depends_on` и `choices_provider`.
 - Отбраковка невалидных значений в `resolve`, безопасный `apply`.
 - Активные бейджи и клиентский поиск внутри группы.
-- Remote-select для больших справочников (интеграция с `django_module.selects`).
+- Remote-select для больших справочников (интеграция с `apps.modules.selects`).
 - Частичная HTMX-перерисовка группы при каскаде (`?render=filters&changed=...`).
 - Шаблоны только `blocks/` и `components/`, без `pages/`.
 
 ## Состав
 
 ```text
-django_module/filters/
+filters/
 ├── config.py             # Filter, FilterChoice, FiltersConfig
 ├── resolved.py           # ResolvedFilters
 ├── apply.py              # apply_filter, apply_filters
@@ -38,41 +37,35 @@ django_module/filters/
     └── js/{badges,group_actions,group_nav,group_search,offcanvas_close,reset}.js
 ```
 
-## Установка
+## Копирование в проект
 
-Установка из публичного git-репозитория (тег `v1.0.1`):
+Скопируйте папку `filters/` из этого репозитория в `apps/modules/filters/`
+проекта:
 
-```bash
-pip install "django-module-filters @ git+https://github.com/Vlad-Korolev/django-module-filters.git@v2.0.0"
+```powershell
+Copy-Item -Recurse ".\filters" "D:\path\to\project\apps\modules\filters"
 ```
 
-Пакет самодостаточен: локальная папка и остальные модули не нужны.
+`apps/modules/__init__.py` — пустой файл (создайте, если его нет).
 
 ```python
-INSTALLED_APPS += ["django_module.filters"]
+INSTALLED_APPS += ["apps.modules.filters"]
 ```
 
-Ресурсы (подключаются в `base.html` проекта):
+Импорты в проекте:
 
-```django
-<link href="{% static 'filters/css/filters.css' %}" rel="stylesheet">
-
-<script src="{% static 'filters/js/badges.js' %}" defer></script>
-<script src="{% static 'filters/js/group_nav.js' %}" defer></script>
-<script src="{% static 'filters/js/group_actions.js' %}" defer></script>
-<script src="{% static 'filters/js/group_search.js' %}" defer></script>
-<script src="{% static 'filters/js/offcanvas_close.js' %}" defer></script>
-<script src="{% static 'filters/js/reset.js' %}" defer></script>
+```python
+from apps.modules.filters import ...
 ```
 
-Требуются Bootstrap 5.3, HTMX 1.9+ и CSS-класс `.htmx-indicator`
-(стандартные стили HTMX или свои). Для Tom Select дополнительно см.
-[`selects`](https://github.com/Vlad-Korolev/django-module-selects).
+`AppConfig.name` вычисляется через `__package__`, поэтому приложение работает
+по любому пути: важно, чтобы импорт и запись в `INSTALLED_APPS` совпадали.
 
+Remote-select опционально использует скопированный `selects/`.
 ## Быстрый старт
 
 ```python
-from django_module.filters import Filter, FilterChoice, FiltersConfig, FilterMixin
+from apps.modules.filters import Filter, FilterChoice, FiltersConfig, FilterMixin
 
 class PrefixSearchView(FilterMixin, ListView):
     filter_config = FiltersConfig(filters=[
@@ -223,7 +216,7 @@ Filter(
 - значения `choices` и URL — `pk`;
 - `choices_provider` нужен для selected-значения и серверного рендера;
 - Tom Select сам подгружает варианты и сбрасывает дочерний список;
-- endpoint удобно строить на `django_module.selects.SelectOptionsMixin`.
+- endpoint удобно строить на `apps.modules.selects.SelectOptionsMixin`.
 
 ## Настройки вьюхи
 
@@ -262,12 +255,13 @@ Filter(
 ## Тесты
 
 ```bash
+pip install -r requirements-dev.txt
 pytest tests/test_filters.py
 ```
 
 ## Миграция из `apps.extensions`
 
-Импорты: `apps.extensions.filters...` → `django_module.filters...`.
+Импорты: `apps.extensions.filters...` → `apps.modules.filters...`.
 
 Старые пути шаблонов:
 
@@ -283,8 +277,16 @@ pytest tests/test_filters.py
 Кнопка «Сбросить» теперь работает через `data-filters-reset` и
 `filters/js/reset.js`; inline-`onclick` из старых шаблонов не нужен.
 
+## Обновление копии
+
+1. Возьмите новый тег в этом репозитории.
+2. Сравните папку модуля с копией в проекте.
+3. Перенесите изменения, сохранив локальные правки проекта.
+4. Обновите `UPSTREAM.md` в копии и прогоните тесты проекта.
+
 ## Ограничения
 
 - Шаблоны рассчитаны на Bootstrap 5.3 и HTMX 1.9+.
 - Каскад перерисовывает только группы, но не таблицу — до «Применить».
 - Нет встроенной проверки прав на отдельный фильтр (осознанно).
+

@@ -1,6 +1,6 @@
-# django_module/filters/__init__.py
+﻿# filters/__init__.py
 """Публичный API расширения фильтров."""
-__version__ = "2.0.0"
+__version__ = "3.0.0"
 
 
 from .config import Filter, FilterChoice, FiltersConfig
@@ -14,3 +14,4 @@ __all__ = [
     "FilterMixin",
     "ResolvedFilters",
 ]
+

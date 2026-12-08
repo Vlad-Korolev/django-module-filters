@@ -1,4 +1,4 @@
-# django_module/filters/templatetags/filter_tags.py
+﻿# filters/templatetags/filter_tags.py
 """Теги шаблонов расширения filters."""
 
 from django import template
@@ -36,3 +36,4 @@ def get_item(mapping, key):
     if not mapping:
         return ""
     return mapping.get(key, "")
+

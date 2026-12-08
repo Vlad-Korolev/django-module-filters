@@ -1,4 +1,4 @@
-# django_module/filters/config.py
+﻿# filters/config.py
 """Конфигурация фильтров: FilterChoice, Filter, FiltersConfig."""
 
 from dataclasses import dataclass, field
@@ -235,3 +235,4 @@ class FiltersConfig:
         from .resolved import ResolvedFilters
 
         return ResolvedFilters.from_get(self, get_params, request)
+
