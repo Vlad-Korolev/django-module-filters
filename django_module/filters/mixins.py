@@ -1,4 +1,4 @@
-# django_modules/filters/mixins.py
+# django_module/filters/mixins.py
 """FilterMixin — диспетчер фильтров и точка применения."""
 
 from django.http import HttpResponse, HttpResponseBadRequest

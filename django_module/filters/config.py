@@ -1,4 +1,4 @@
-# django_modules/filters/config.py
+# django_module/filters/config.py
 """Конфигурация фильтров: FilterChoice, Filter, FiltersConfig."""
 
 from dataclasses import dataclass, field

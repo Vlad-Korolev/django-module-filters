@@ -17,14 +17,14 @@
 - Каскад через `depends_on` и `choices_provider`.
 - Отбраковка невалидных значений в `resolve`, безопасный `apply`.
 - Активные бейджи и клиентский поиск внутри группы.
-- Remote-select для больших справочников (интеграция с `django_modules.selects`).
+- Remote-select для больших справочников (интеграция с `django_module.selects`).
 - Частичная HTMX-перерисовка группы при каскаде (`?render=filters&changed=...`).
 - Шаблоны только `blocks/` и `components/`, без `pages/`.
 
 ## Состав
 
 ```text
-django_modules/filters/
+django_module/filters/
 ├── config.py             # Filter, FilterChoice, FiltersConfig
 ├── resolved.py           # ResolvedFilters
 ├── apply.py              # apply_filter, apply_filters
@@ -43,13 +43,13 @@ django_modules/filters/
 Установка из публичного git-репозитория (тег `v1.0.1`):
 
 ```bash
-pip install "django-module-filters @ git+https://github.com/Vlad-Korolev/django-module-filters.git@v1.0.1"
+pip install "django-module-filters @ git+https://github.com/Vlad-Korolev/django-module-filters.git@v2.0.0"
 ```
 
 Пакет самодостаточен: локальная папка и остальные модули не нужны.
 
 ```python
-INSTALLED_APPS += ["django_modules.filters"]
+INSTALLED_APPS += ["django_module.filters"]
 ```
 
 Ресурсы (подключаются в `base.html` проекта):
@@ -72,7 +72,7 @@ INSTALLED_APPS += ["django_modules.filters"]
 ## Быстрый старт
 
 ```python
-from django_modules.filters import Filter, FilterChoice, FiltersConfig, FilterMixin
+from django_module.filters import Filter, FilterChoice, FiltersConfig, FilterMixin
 
 class PrefixSearchView(FilterMixin, ListView):
     filter_config = FiltersConfig(filters=[
@@ -223,7 +223,7 @@ Filter(
 - значения `choices` и URL — `pk`;
 - `choices_provider` нужен для selected-значения и серверного рендера;
 - Tom Select сам подгружает варианты и сбрасывает дочерний список;
-- endpoint удобно строить на `django_modules.selects.SelectOptionsMixin`.
+- endpoint удобно строить на `django_module.selects.SelectOptionsMixin`.
 
 ## Настройки вьюхи
 
@@ -267,7 +267,7 @@ pytest tests/test_filters.py
 
 ## Миграция из `apps.extensions`
 
-Импорты: `apps.extensions.filters...` → `django_modules.filters...`.
+Импорты: `apps.extensions.filters...` → `django_module.filters...`.
 
 Старые пути шаблонов:
 

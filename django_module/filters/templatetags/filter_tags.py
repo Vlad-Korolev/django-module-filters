@@ -1,4 +1,4 @@
-# django_modules/filters/templatetags/filter_tags.py
+# django_module/filters/templatetags/filter_tags.py
 """Теги шаблонов расширения filters."""
 
 from django import template

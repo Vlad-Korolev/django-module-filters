@@ -1,4 +1,4 @@
-# django_modules/filters/apply.py
+# django_module/filters/apply.py
 """Применение фильтров к QuerySet."""
 
 from typing import Any

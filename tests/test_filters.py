@@ -4,7 +4,7 @@ import pytest
 from django.template.loader import render_to_string
 from django.test import RequestFactory
 
-from django_modules.filters import (
+from django_module.filters import (
     Filter,
     FilterChoice,
     FilterMixin,

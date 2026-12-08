@@ -1,4 +1,4 @@
-# django_modules/filters/resolved.py
+# django_module/filters/resolved.py
 """ResolvedFilters — разрешённый набор фильтров (после resolve)."""
 
 from dataclasses import dataclass, field, replace
